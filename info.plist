@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.codex.alfred.clipboardmultipaste</string>
+	<key>connections</key>
+	<dict>
+		<key>8B5B2F1C-13D7-4F05-8A46-27B8F5F31AC0</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>60645B8A-FE5E-40D9-9060-F99487714B1D</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>E40C6A1B-2447-4AB7-9002-62947EC23666</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>58BB7D44-7A3E-43B7-9C45-91E77201D672</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>OpenAI Codex</string>
+	<key>description</key>
+	<string>Select a start and end item from Alfred clipboard history, then paste the range with a chosen order and separator.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Clipboard Multi-Paste</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>mpaste</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading clipboard history...</string>
+				<key>script</key>
+				<string>/usr/bin/python3 ./multi_paste.py filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Select a clipboard range to paste together</string>
+				<key>title</key>
+				<string>Clipboard Multi-Paste</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>8B5B2F1C-13D7-4F05-8A46-27B8F5F31AC0</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>mp</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading clipboard history...</string>
+				<key>script</key>
+				<string>/usr/bin/python3 ./multi_paste.py filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Select a clipboard range to paste together</string>
+				<key>title</key>
+				<string>Clipboard Multi-Paste</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>E40C6A1B-2447-4AB7-9002-62947EC23666</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>clipboard multi-paste</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading clipboard history...</string>
+				<key>script</key>
+				<string>/usr/bin/python3 ./multi_paste.py filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Select a clipboard range to paste together</string>
+				<key>title</key>
+				<string>Clipboard Multi-Paste</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>60645B8A-FE5E-40D9-9060-F99487714B1D</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 ./multi_paste.py paste</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<true/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>58BB7D44-7A3E-43B7-9C45-91E77201D672</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Use `mp`, `mpaste`, or `clipboard multi-paste`.
+
+Flow:
+
+1. Select the start clipboard item.
+2. Select the older end clipboard item.
+3. Select newest-first or oldest-first.
+4. Select a separator, or choose Custom and type it directly into Alfred.
+
+Until the final separator/custom confirmation, each row keeps Alfred open by using Script Filter autocomplete. The final selected row generates the text and sends it to Alfred's Clipboard Output with auto-paste enabled.
+
+State tokens such as `s:5 e:11` use clipboard positions, where `1` is the newest text item.
+
+Only Alfred clipboard entries where `dataType = 0` and the stored item is text are used. Images, files, and rich clipboard objects are skipped.</string>
+	<key>uidata</key>
+	<dict>
+		<key>8B5B2F1C-13D7-4F05-8A46-27B8F5F31AC0</key>
+		<dict>
+			<key>xpos</key>
+			<integer>35</integer>
+			<key>ypos</key>
+			<integer>35</integer>
+		</dict>
+		<key>60645B8A-FE5E-40D9-9060-F99487714B1D</key>
+		<dict>
+			<key>xpos</key>
+			<integer>35</integer>
+			<key>ypos</key>
+			<integer>155</integer>
+		</dict>
+		<key>E40C6A1B-2447-4AB7-9002-62947EC23666</key>
+		<dict>
+			<key>xpos</key>
+			<integer>35</integer>
+			<key>ypos</key>
+			<integer>275</integer>
+		</dict>
+		<key>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</key>
+		<dict>
+			<key>xpos</key>
+			<integer>365</integer>
+			<key>ypos</key>
+			<integer>95</integer>
+		</dict>
+		<key>58BB7D44-7A3E-43B7-9C45-91E77201D672</key>
+		<dict>
+			<key>xpos</key>
+			<integer>625</integer>
+			<key>ypos</key>
+			<integer>95</integer>
+		</dict>
+	</dict>
+	<key>version</key>
+	<string>2.1.0</string>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
