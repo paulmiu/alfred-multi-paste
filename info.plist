@@ -45,6 +45,32 @@
 				<false/>
 			</dict>
 		</array>
+		<key>2C5D044B-909C-48AF-B08D-2173A1C5569F</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>07E48368-5EF5-422A-B349-4483003D99A0</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</key>
 		<array>
 			<dict>
@@ -225,8 +251,110 @@
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>concurrently</key>
+				<key>alfredfiltersresults</key>
 				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>paste</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading clipboard history...</string>
+				<key>script</key>
+				<string>/usr/bin/python3 ./multi_paste.py filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Select a clipboard range to paste together</string>
+				<key>title</key>
+				<string>Clipboard Multi-Paste</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>2C5D044B-909C-48AF-B08D-2173A1C5569F</string>
+			<key>version</key>
+				<integer>3</integer>
+			</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>multi-paste</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading clipboard history...</string>
+				<key>script</key>
+				<string>/usr/bin/python3 ./multi_paste.py filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Select a clipboard range to paste together</string>
+				<key>title</key>
+				<string>Clipboard Multi-Paste</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>07E48368-5EF5-422A-B349-4483003D99A0</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>concurrently</key>
+					<false/>
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
@@ -266,18 +394,22 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Use `mp`, `mpaste`, or `clipboard multi-paste`.
+	<string>Use `paste`, `mp`, `mpaste`, `multi-paste`, or `clipboard multi-paste`.
 
 Flow:
 
 1. Select the start clipboard item.
 2. Select the older end clipboard item.
 3. Select newest-first or oldest-first.
-4. Select a separator, or choose Custom and type it directly into Alfred.
+4. Select a separator, including Markdown Horizontal Rule, or choose Custom and type it directly into Alfred.
 
 Until the final separator/custom confirmation, each row keeps Alfred open by using Script Filter autocomplete. The final selected row generates the text and sends it to Alfred's Clipboard Output with auto-paste enabled.
 
 State tokens such as `s:5 e:11` use clipboard positions, where `1` is the newest text item.
+
+Start and end rows show the source app icon when Alfred has a usable app path for that clipboard item.
+
+Order and separator options use custom PNG icons from the workflow bundle.
 
 Only Alfred clipboard entries where `dataType = 0` and the stored item is text are used. Images, files, and rich clipboard objects are skipped.</string>
 	<key>uidata</key>
@@ -303,6 +435,20 @@ Only Alfred clipboard entries where `dataType = 0` and the stored item is text a
 			<key>ypos</key>
 			<integer>275</integer>
 		</dict>
+		<key>2C5D044B-909C-48AF-B08D-2173A1C5569F</key>
+		<dict>
+			<key>xpos</key>
+			<integer>35</integer>
+			<key>ypos</key>
+			<integer>395</integer>
+		</dict>
+		<key>07E48368-5EF5-422A-B349-4483003D99A0</key>
+		<dict>
+			<key>xpos</key>
+			<integer>35</integer>
+			<key>ypos</key>
+			<integer>515</integer>
+		</dict>
 		<key>D93C25E4-F542-49D2-A437-7C1F6C36F0AA</key>
 		<dict>
 			<key>xpos</key>
@@ -319,7 +465,7 @@ Only Alfred clipboard entries where `dataType = 0` and the stored item is text a
 		</dict>
 	</dict>
 	<key>version</key>
-	<string>2.1.0</string>
+	<string>1.1.0</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

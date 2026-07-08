@@ -2,6 +2,8 @@
 
 An Alfred workflow for selecting a range of recent text-only clipboard history items and pasting them as one combined block.
 
+![Alfred Multi-Paste separator selection in action](assets/readme/workflow-in-action.png)
+
 ## What It Does
 
 Alfred Multi-Paste lets you:
@@ -9,7 +11,9 @@ Alfred Multi-Paste lets you:
 - Pick a start item from Alfred's clipboard history.
 - Pick an older end item from the same history.
 - Choose paste order: newest first or oldest first.
-- Choose a separator: newline, comma, space, semicolon, or custom.
+- Choose a separator: newline, comma, space, semicolon, Markdown Horizontal Rule, or custom.
+- See the source app icon beside each start and end clipboard item when Alfred has a usable app path.
+- Use custom PNG icons for workflow, order, and separator options.
 - Paste the selected range into the currently focused app.
 
 The workflow stays inside Alfred while you make the intermediate choices. It only closes Alfred for the final paste.
@@ -26,8 +30,10 @@ Open the `.alfredworkflow` file and import it into Alfred.
 
 Trigger the workflow with any of these Alfred keywords:
 
+- `paste`
 - `mp`
 - `mpaste`
+- `multi-paste`
 - `clipboard multi-paste`
 
 Then:
@@ -36,6 +42,15 @@ Then:
 2. Select the older end clipboard item.
 3. Choose `Newest first` or `Oldest first`.
 4. Choose a separator, or choose `Custom...` and type the separator directly in Alfred.
+
+Built-in separators:
+
+- New line
+- Comma
+- Space
+- Semicolon
+- Markdown Horizontal Rule, rendered as two newlines, `---`, then two newlines
+- Custom
 
 For custom separators, these escapes are supported:
 
@@ -80,6 +95,14 @@ It only uses rows where:
 
 Images, files, and rich clipboard objects are skipped.
 
+## App Icons
+
+Start and end item rows use Alfred's stored `apppath` value to show the source app icon via Alfred's `fileicon` Script Filter icon type.
+
+If the app path is missing or no longer exists on disk, Alfred falls back to the workflow's default icon.
+
+Order and separator options use project PNG assets from `assets/icons/`.
+
 ## Result Limit
 
 By default, each selection list shows up to 1000 text entries.
@@ -101,11 +124,18 @@ or any other positive number.
 
 ## Development
 
-The Alfred workflow source files are:
+The Alfred workflow runtime files are:
 
 - `info.plist`
 - `multi_paste.py`
+- `icon.png`
+- `assets/icons/*.png`
 - `README.md`
+
+The generated source images for the cropped icons are kept in the repository at:
+
+- `assets/source/workflow-icon-magenta.png`
+- `assets/source/option-sprite-magenta.png`
 
 Build the distributable workflow with:
 

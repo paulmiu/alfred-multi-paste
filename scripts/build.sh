@@ -13,6 +13,6 @@ plutil -lint info.plist >/dev/null
 mkdir -p "${output_dir}"
 rm -f "${output_file}"
 
-zip -r "${output_file}" info.plist multi_paste.py README.md LICENSE >/dev/null
+zip -r "${output_file}" info.plist multi_paste.py README.md LICENSE icon.png assets/icons >/dev/null
 
 echo "Built ${output_file}"

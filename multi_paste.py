@@ -12,6 +12,18 @@ from pathlib import Path
 DB_PATH = Path.home() / "Library/Application Support/Alfred/Databases/clipboard.alfdb"
 COCOA_EPOCH_OFFSET = 978307200
 MAX_RESULTS = int(os.environ.get("MPASTE_MAX_RESULTS", "1000"))
+ORDER_ICONS = {
+    "newest": "assets/icons/order-newest-first.png",
+    "oldest": "assets/icons/order-oldest-first.png",
+}
+SEPARATOR_ICONS = {
+    "newline": "assets/icons/separator-new-line.png",
+    "comma": "assets/icons/separator-comma.png",
+    "space": "assets/icons/separator-space.png",
+    "semicolon": "assets/icons/separator-semicolon.png",
+    "markdown_horizontal_rule": "assets/icons/separator-markdown-horizontal-rule.png",
+    "custom": "assets/icons/separator-custom.png",
+}
 
 
 @dataclass
@@ -19,6 +31,7 @@ class ClipEntry:
     rowid: int
     ts: float
     app: str
+    apppath: str
     preview: str
     length: int
     position: int
@@ -66,7 +79,13 @@ def load_entries():
     with connect_db() as connection:
         rows = connection.execute(
             """
-            SELECT rowid, ts, COALESCE(app, ''), substr(item, 1, 300), length(item)
+            SELECT
+              rowid,
+              ts,
+              COALESCE(app, ''),
+              COALESCE(apppath, ''),
+              substr(item, 1, 300),
+              length(item)
             FROM clipboard
             WHERE dataType = 0
               AND typeof(item) = 'text'
@@ -80,8 +99,9 @@ def load_entries():
             rowid=int(row[0]),
             ts=float(row[1]),
             app=row[2] or "Unknown app",
-            preview=normalize_preview(row[3]),
-            length=int(row[4] or 0),
+            apppath=row[3] or "",
+            preview=normalize_preview(row[4]),
+            length=int(row[5] or 0),
             position=index + 1,
         )
         for index, row in enumerate(rows)
@@ -127,6 +147,8 @@ def separator_from_kind(kind, value=""):
         return " "
     if kind == "semicolon":
         return ";"
+    if kind == "markdown_horizontal_rule":
+        return "\n\n---\n\n"
     if kind == "custom":
         return decode_separator(value)
     raise ValueError(f"Unknown separator: {kind}")
@@ -166,13 +188,34 @@ def entry_subtitle(entry, prefix):
     )
 
 
+def entry_icon(entry):
+    if entry.apppath and Path(entry.apppath).expanduser().exists():
+        return {
+            "type": "fileicon",
+            "path": entry.apppath,
+        }
+    return None
+
+
+def asset_icon(path):
+    return {"path": path}
+
+
 def state_query(**parts):
     order = ["s", "e", "o", "sep"]
     tokens = [f"{key}:{parts[key]}" for key in order if parts.get(key)]
     return " ".join(tokens) + " "
 
 
-def item(title, subtitle="", arg="", valid=True, autocomplete=None, variables=None):
+def item(
+    title,
+    subtitle="",
+    arg="",
+    valid=True,
+    autocomplete=None,
+    variables=None,
+    icon=None,
+):
     output = {
         "title": title,
         "subtitle": subtitle,
@@ -183,11 +226,13 @@ def item(title, subtitle="", arg="", valid=True, autocomplete=None, variables=No
         output["autocomplete"] = autocomplete
     if variables:
         output["variables"] = variables
+    if icon:
+        output["icon"] = icon
     return output
 
 
-def empty_item(title, subtitle):
-    return item(title, subtitle=subtitle, valid=False)
+def empty_item(title, subtitle, icon=None):
+    return item(title, subtitle=subtitle, valid=False, icon=icon)
 
 
 def final_variables(start_position, end_position, order, separator_kind, separator_value=""):
@@ -207,6 +252,7 @@ def separator_choice_item(title, subtitle, start_position, end_position, order, 
         arg="paste",
         valid=True,
         variables=final_variables(start_position, end_position, order, kind),
+        icon=asset_icon(SEPARATOR_ICONS[kind]),
     )
 
 
@@ -223,6 +269,7 @@ def render_start(entries, filter_text):
             subtitle=entry_subtitle(entry, "Select start"),
             valid=False,
             autocomplete=state_query(s=entry.position),
+            icon=entry_icon(entry),
         )
         for entry in matches
     ]
@@ -252,6 +299,7 @@ def render_end(entries, state, filter_text):
             subtitle=entry_subtitle(entry, "Select end"),
             valid=False,
             autocomplete=state_query(s=start_position, e=entry.position),
+            icon=entry_icon(entry),
         )
         for entry in matches
     ]
@@ -266,12 +314,14 @@ def render_order(state):
             "Paste from the selected start item down to the selected end item",
             valid=False,
             autocomplete=state_query(s=start_position, e=end_position, o="newest"),
+            icon=asset_icon(ORDER_ICONS["newest"]),
         ),
         item(
             "Oldest first",
             "Paste from the selected end item back up to the selected start item",
             valid=False,
             autocomplete=state_query(s=start_position, e=end_position, o="oldest"),
+            icon=asset_icon(ORDER_ICONS["oldest"]),
         ),
     ]
 
@@ -315,11 +365,20 @@ def render_separator(state):
             order,
             "semicolon",
         ),
+        separator_choice_item(
+            "Markdown Horizontal Rule",
+            "Separate each clipboard item with two newlines, ---, and two newlines",
+            start_position,
+            end_position,
+            order,
+            "markdown_horizontal_rule",
+        ),
         item(
             "Custom...",
             "Enter the custom separator directly in Alfred; supports \\n, \\t, \\r, and \\s",
             valid=False,
             autocomplete=state_query(**base, sep="custom"),
+            icon=asset_icon(SEPARATOR_ICONS["custom"]),
         ),
     ]
 
@@ -334,6 +393,7 @@ def render_custom_separator(state, custom_text):
             empty_item(
                 "Type a custom separator",
                 "Use \\n for newline, \\t for tab, \\r for carriage return, and \\s for space",
+                icon=asset_icon(SEPARATOR_ICONS["custom"]),
             )
         ]
 
@@ -355,6 +415,7 @@ def render_custom_separator(state, custom_text):
                 "custom",
                 custom_text,
             ),
+            icon=asset_icon(SEPARATOR_ICONS["custom"]),
         )
     ]
 
